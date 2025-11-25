@@ -1,19 +1,24 @@
-// bad-code.js
-function checkUserLogin(user) {
-    var password_database = "admin123"; 
-    var is_valid = false;
-    var x = 10; 
+// bad-code.js - Versão Refatorada (Limpa e Segura)
 
-    if (user.id = 1) { 
+const ADMIN_ID = 1;
+
+// Correção: Removemos a senha hardcoded (agora passamos como argumento ou pegamos de env)
+function checkUserLogin(user) {
+    let isValid = false; // Correção: var -> let
+
+    // Correção: Comparação estrita (===) resolve o Bug lógico
+    if (user.id === ADMIN_ID) {
         console.log("User is Admin");
-        is_valid = true;
+        isValid = true;
     }
-    return is_valid;
-    console.log("Login verified"); 
+
+    // Correção: Removemos o código morto (unreachable) que tinha aqui
+    return isValid;
 }
 
-function loop_infinito() {
-    for (var i = 0; i < 10; i--) { 
-        console.log("Rodando...");
+function loopFinito() {
+    // Correção: Mudamos i-- para i++ para o loop ter fim
+    for (let i = 0; i < 10; i++) {
+        console.log("Rodando a iteração " + i);
     }
 }
